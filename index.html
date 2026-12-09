@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f8f8">
+  <title>SmartClass AI – Intelligent Classroom Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard">
+        <span class="brand-mark"><img src="assets/logo-smk-it-assyifa.png" alt="Lambang SMK-IT Assyifa"></span>
+        <span><strong>SmartClass</strong><small>KELAS CERDAS</small></span>
+      </a>
+      <div class="side-label">MENU UTAMA</div>
+      <nav class="nav-menu">
+        <a class="nav-link active" href="#dashboard"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+        <a class="nav-link" href="#energy"><i class="fa-solid fa-bolt"></i> Monitor Energi</a>
+        <a class="nav-link" href="#comfort"><i class="fa-solid fa-temperature-half"></i> Kenyamanan Kelas</a>
+        <a class="nav-link" href="#recommendations"><i class="fa-solid fa-wand-magic-sparkles"></i> Rekomendasi AI</a>
+        <a class="nav-link" href="#score"><i class="fa-solid fa-chart-line"></i> Skor Kelas</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="eco-card">
+          <span class="eco-icon"><i class="fa-solid fa-seedling"></i></span>
+          <strong>Langkah kecil,<br>kelas lebih hijau.</strong>
+          <p>Pantau penggunaan energi dan bangun kebiasaan kelas yang lebih bijak.</p>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot"></span> Demo mode aktif</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Buka navigasi"><i class="fa-solid fa-bars"></i></button>
+        <div><span class="eyebrow">RINGKASAN KELAS</span><h1>Dashboard</h1></div>
+        <div class="topbar-right"><span class="live-pill"><span class="status-dot"></span> ANALISIS LOKAL</span></div>
+      </header>
+
+      <section class="welcome-row" id="dashboard">
+        <div class="welcome-brand"><img class="school-logo" src="assets/logo-smk-it-assyifa.png" alt="Logo SMK-IT Assyifa Boarding School"><div><p class="eyebrow green">ENERGI CERDAS, BELAJAR LEBIH NYAMAN</p><h2>X RPL Abu-Bakar<br><span>SMK-IT Assyifa Boarding School</span></h2><p class="muted">27 siswa · Estimasi berdasarkan input, bukan hasil pengukuran otomatis.</p></div></div>
+        <div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="todayLabel">Hari ini</span></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Estimasi energi harian</span><span class="stat-icon green-bg"><i class="fa-solid fa-bolt"></i></span></div><div class="stat-value"><span id="totalEnergy">0.00</span><small>kWh</small></div><p class="stat-note">Berdasarkan durasi yang diisi</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Estimasi energi mingguan</span><span class="stat-icon blue-bg"><i class="fa-solid fa-calendar-week"></i></span></div><div class="stat-value"><span id="weeklyEnergy">0.00</span><small>kWh</small></div><p class="stat-note">6 hari penggunaan per minggu</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Jumlah siswa</span><span class="stat-icon purple-bg"><i class="fa-solid fa-users"></i></span></div><div class="stat-value"><span id="studentCount">0</span><small>orang</small></div><p class="stat-note">Sesuai data kelas</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Skor efisiensi</span><span class="stat-icon orange-bg"><i class="fa-solid fa-gauge-high"></i></span></div><div class="stat-value"><span id="efficiencyScore">—</span><small>/100</small></div><p class="stat-note" id="scoreSummary">Menunggu data kelas</p></article>
+      </section>
+
+      <section class="panel facility-panel">
+        <div class="panel-heading"><div><span class="eyebrow">DATA KELAS</span><h3>Fasilitas & pola penggunaan</h3></div><span class="subtle-tag">8 jam/hari · 6 hari/minggu</span></div>
+        <div class="facility-list"><span><i class="fa-regular fa-lightbulb"></i> Lampu <strong>4</strong></span><span><i class="fa-solid fa-fan"></i> Kipas <strong>0</strong></span><span><i class="fa-regular fa-snowflake"></i> AC <strong>0</strong></span><span><i class="fa-solid fa-display"></i> Proyektor <strong>0</strong></span><span><i class="fa-solid fa-tv"></i> TV <strong>1</strong></span><span class="muted">Perangkat lainnya: tidak ada data tambahan</span></div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><span class="eyebrow">RINCIAN ENERGI</span><h3>Konsumsi per perangkat</h3></div><span class="subtle-tag">Estimasi / hari</span></div>
+          <div class="chart-wrap"><canvas id="energyChart" aria-label="Grafik konsumsi energi per perangkat"></canvas><div class="chart-empty" id="chartEmpty">Masukkan data perangkat untuk melihat grafik.</div></div>
+          <div class="chart-foot"><span><i class="fa-solid fa-circle-info"></i> <span id="chartNote">Jumlah × Watt × jam ÷ 1.000.</span></span><strong id="chartTotal">0.00 kWh</strong></div>
+        </article>
+        <article class="panel quick-panel">
+          <div class="panel-heading"><div><span class="eyebrow">KONDISI RUANGAN</span><h3>Kondisi ruang kelas</h3></div><span class="condition-icon"><i class="fa-solid fa-house-chimney"></i></span></div>
+          <div class="condition-row"><span>Suhu ruangan</span><strong id="dashTemp">Belum diisi</strong></div>
+          <div class="condition-row"><span>Pencahayaan</span><strong id="dashLight">Belum diisi</strong></div>
+          <div class="condition-row"><span>Sirkulasi udara</span><strong id="dashAirflow">Belum diisi</strong></div>
+          <div class="condition-row"><span>Jendela</span><strong id="dashWindows">Belum diisi</strong></div>
+          <div class="condition-row"><span>Jumlah siswa</span><strong id="dashStudents">0 orang</strong></div>
+          <div class="condition-callout"><i class="fa-solid fa-sparkles"></i><span id="comfortQuick">Lengkapi Classroom Comfort untuk mendapatkan analisis kondisi ruangan.</span></div>
+        </article>
+      </section>
+
+      <section class="panel form-panel" id="energy">
+        <div class="section-heading"><div><span class="eyebrow">01 / MONITOR ENERGI</span><h3>Penggunaan perangkat listrik</h3><p class="muted">Isi jumlah, daya, dan durasi harian. Nilai Watt bertanda estimasi dapat disunting.</p></div><span class="section-symbol"><i class="fa-solid fa-plug-circle-bolt"></i></span></div>
+        <div class="table-wrap"><table class="device-table"><thead><tr><th>Perangkat</th><th>Jumlah (unit)</th><th>Daya / unit (W)</th><th>Durasi / hari (jam)</th><th>Energi / hari (kWh)</th></tr></thead><tbody>
+          <tr data-device="lamp"><td><span class="device-name"><i class="fa-regular fa-lightbulb"></i> Lampu</span></td><td><input type="number" min="0" step="1" value="4" id="lampQty" aria-label="Jumlah lampu"></td><td><input type="number" min="0" step="1" value="18" id="lampWatt" aria-label="Daya estimasi lampu dalam Watt"><small class="estimate-label">Estimasi · dapat diubah</small></td><td><input type="number" min="0" max="24" step="0.5" id="lampHours" placeholder="Isi jam"><small class="estimate-label">Nyalakan saat diperlukan</small></td><td class="energy-cell" id="lampEnergy">—</td></tr>
+          <tr data-device="fan"><td><span class="device-name"><i class="fa-solid fa-fan"></i> Kipas angin</span></td><td><input type="number" min="0" step="1" value="0" id="fanQty" aria-label="Jumlah kipas angin"></td><td><input type="number" min="0" step="1" id="fanWatt" placeholder="Isi jika tersedia" aria-label="Daya kipas dalam Watt"><small class="estimate-label">Belum tersedia</small></td><td><input type="number" min="0" max="24" step="0.5" id="fanHours" placeholder="Isi jam"></td><td class="energy-cell" id="fanEnergy">0.000</td></tr>
+          <tr data-device="ac"><td><span class="device-name"><i class="fa-regular fa-snowflake"></i> AC</span></td><td><input type="number" min="0" step="1" value="0" id="acQty" aria-label="Jumlah AC"></td><td><input type="number" min="0" step="1" id="acWatt" placeholder="Isi jika tersedia" aria-label="Daya AC dalam Watt"><small class="estimate-label">Belum tersedia</small></td><td><input type="number" min="0" max="24" step="0.5" id="acHours" placeholder="Isi jam"></td><td class="energy-cell" id="acEnergy">0.000</td></tr>
+          <tr data-device="projector"><td><span class="device-name"><i class="fa-solid fa-display"></i> Proyektor</span></td><td><input type="number" min="0" step="1" value="0" id="projectorQty" aria-label="Jumlah proyektor"></td><td><input type="number" min="0" step="1" id="projectorWatt" placeholder="Isi jika tersedia" aria-label="Daya proyektor dalam Watt"><small class="estimate-label">Belum tersedia</small></td><td><input type="number" min="0" max="24" step="0.5" id="projectorHours" placeholder="Isi jam"></td><td class="energy-cell" id="projectorEnergy">0.000</td></tr>
+          <tr data-device="tv"><td><span class="device-name"><i class="fa-solid fa-tv"></i> TV</span></td><td><input type="number" min="0" step="1" value="1" id="tvQty" aria-label="Jumlah TV"></td><td><input type="number" min="0" step="1" value="100" id="tvWatt" aria-label="Daya estimasi TV dalam Watt"><small class="estimate-label">Estimasi · dapat diubah</small></td><td><input type="number" min="0" max="24" step="0.5" id="tvHours" placeholder="Isi jam"></td><td class="energy-cell" id="tvEnergy">—</td></tr>
+        </tbody></table></div>
+        <div class="usage-note"><i class="fa-solid fa-circle-info"></i> Kelas digunakan 8 jam/hari dan 6 hari/minggu. Durasi tiap perangkat belum ditentukan; isi sesuai kebiasaan. Watt berlabel Estimasi adalah nilai awal contoh, bukan hasil pengukuran.</div>
+        <div class="form-actions"><p><i class="fa-solid fa-circle-info"></i> Harian: jumlah × Watt × jam ÷ 1.000. Mingguan = harian × 6 hari.</p><button class="primary-btn" id="calculateBtn"><i class="fa-solid fa-calculator"></i> Hitung konsumsi</button></div>
+      </section>
+
+      <section class="panel form-panel" id="comfort">
+        <div class="section-heading"><div><span class="eyebrow">02 / KENYAMANAN KELAS</span><h3>Kenyamanan ruang kelas</h3><p class="muted">Masukkan kondisi yang diamati di ruang kelas.</p></div><span class="section-symbol"><i class="fa-solid fa-temperature-half"></i></span></div>
+        <div class="input-grid">
+          <label class="field"><span>Kondisi suhu teramati</span><select id="temperatureCondition"><option value="variable" selected>Kadang panas, kadang normal</option><option value="normal">Normal</option><option value="hot">Terasa panas</option><option value="cool">Terasa sejuk/dingin</option></select><small>Pengamatan, bukan pembacaan sensor atau suhu aktual.</small></label>
+          <label class="field"><span>Suhu terukur (opsional)</span><div class="input-with-unit"><input type="number" id="temperature" min="10" max="50" step="0.1" placeholder="Isi jika diukur"><span>°C</span></div><small>Hanya isi jika diukur dengan termometer.</small></label>
+          <label class="field"><span>Kondisi pencahayaan</span><select id="lighting"><option value="adequate" selected>Normal / cukup terang</option><option value="low">Kurang terang</option><option value="bright">Terlalu terang</option></select><small>Kondisi awal berdasarkan data kelas.</small></label>
+          <label class="field"><span>Sirkulasi udara</span><select id="airflow"><option value="good" selected>Bagus</option><option value="limited">Kurang lancar</option></select><small>Kondisi awal berdasarkan data kelas.</small></label>
+          <label class="field"><span>Jendela</span><select id="windows"><option value="openable" selected>Bisa dibuka</option><option value="closed">Tidak bisa dibuka</option></select><small>Kondisi awal berdasarkan data kelas.</small></label>
+          <label class="field"><span>Jumlah siswa</span><div class="input-with-unit"><input type="number" id="students" min="0" max="200" step="1" value="27"><span>orang</span></div><small>Jumlah siswa yang berada di kelas.</small></label>
+        </div>
+        <div class="form-actions"><p>Analisis berdasarkan pengamatan yang dimasukkan, bukan sensor otomatis.</p><button class="secondary-btn" id="comfortBtn"><i class="fa-solid fa-magnifying-glass-chart"></i> Analisis kenyamanan</button></div>
+      </section>
+
+      <section class="panel recommendations-panel" id="recommendations">
+        <div class="section-heading"><div><span class="eyebrow">03 / REKOMENDASI AI</span><h3>Insight & rekomendasi</h3><p class="muted">Saran dibuat berdasarkan data yang kamu masukkan.</p></div><span class="ai-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> SIMULASI BERBASIS ATURAN</span></div>
+        <div class="ai-status"><span class="status-dot"></span><span id="aiModeLabel">Mode demo berbasis aturan aktif</span><button class="text-btn" id="analyzeBtn">Analisis ulang <i class="fa-solid fa-arrow-right"></i></button></div>
+        <div id="recommendationList" class="recommendation-list"><div class="empty-state"><i class="fa-solid fa-lightbulb"></i><strong>Rekomendasi akan muncul di sini</strong><span>Hitung energi dan analisis kondisi kelas terlebih dahulu.</span></div></div>
+        <details class="api-settings"><summary><i class="fa-solid fa-sliders"></i> Pengaturan integrasi AI API (opsional)</summary><div class="api-content"><p>Untuk memakai AI sungguhan, siapkan backend proxy sendiri. Jangan menaruh API key rahasia langsung di file JavaScript frontend.</p><label class="field"><span>URL endpoint backend</span><input type="url" id="apiEndpoint" placeholder="https://domain-kamu.com/api/recommendations"></label><button class="secondary-btn small-btn" id="saveApiBtn">Simpan endpoint</button><small id="apiHelp">Jika endpoint kosong, aplikasi menggunakan mode demo berbasis aturan.</small></div></details>
+      </section>
+
+      <section class="panel score-panel" id="score">
+        <div class="score-left"><span class="eyebrow">04 / SKOR KELAS</span><h3>Skor efisiensi kelas</h3><p class="muted">Skor indikatif 0–100 berdasarkan kebiasaan penggunaan yang dimasukkan, kondisi kelas, dan kelengkapan data.</p><div class="score-meter"><div class="score-ring" id="scoreRing"><div><strong id="bigScore">—</strong><small>DARI 100</small></div></div><div><strong id="scoreLevel">Menunggu data</strong><p id="scoreDescription">Skor indikatif diperbarui dari data yang dimasukkan.</p></div></div></div>
+        <div class="score-breakdown"><h4>Alasan & saran peningkatan</h4><div class="score-item"><span>Penggunaan energi</span><strong id="energyScorePart">—</strong></div><div class="score-item"><span>Kondisi kenyamanan</span><strong id="comfortScorePart">—</strong></div><div class="score-item"><span>Kelengkapan input</span><strong id="inputScorePart">—</strong></div><p class="score-reason" id="scoreReason">Lengkapi durasi perangkat untuk memperoleh alasan skor yang lebih sesuai.</p><p class="score-disclaimer">Skor ini heuristik simulasi untuk pembelajaran, bukan audit energi resmi.</p></div>
+      </section>
+      <footer class="footer"><span>© 2026 SmartClass AI</span><span>Ruang belajar lebih cerdas dan hemat energi.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
